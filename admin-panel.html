@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Panel de Administrador</title>
+    <style>
+        body {
+            background: #f9f6ff;
+            font-family: Arial, sans-serif;
+            margin: 0;
+        }
+        header {
+            background: #6b35e2;
+            color: white;
+            text-align: center;
+            padding: 20px;
+        }
+        table {
+            width: 90%;
+            margin: 20px auto;
+            background: white;
+            border-collapse: collapse;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+        }
+        th, td {
+            padding: 12px;
+            border-bottom: 1px solid #ddd;
+        }
+        th {
+            background: #7a3be3;
+            color: white;
+        }
+        tr:hover {
+            background: #f0e6ff;
+        }
+        .volver {
+            display: block;
+            text-align: center;
+            margin: 20px;
+            text-decoration: none;
+            color: #6b35e2;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+
+<header>Panel de Administración</header>
+
+<table id="tabla-solicitudes">
+    <tr>
+        <th>Nombre</th>
+        <th>Correo</th>
+        <th>Teléfono</th>
+        <th>Edad</th>
+        <th>Razón</th>
+    </tr>
+
+    <tbody id="tabla-solicitudes"></tbody>
+</table>
+
+<a class="volver" href="index.html">← Volver al inicio</a>
+
+<script>
+    function cargarSolicitudes() {
+        let solicitudes = JSON.parse(localStorage.getItem("solicitudes")) || [];
+
+        let tabla = document.getElementById("tabla-solicitudes");
+
+        solicitudes.forEach(s => {
+            let fila = document.createElement("tr");
+
+            fila.innerHTML = `
+                <td>${s.nombre}</td>
+                <td>${s.correo}</td>
+                <td>${s.telefono}</td>
+                <td>${s.edad}</td>
+                <td>${s.razon}</td>
+            `;
+
+            tabla.appendChild(fila);
+        });
+    }
+
+    cargarSolicitudes();
+</script>
+
+</body>
+</html>

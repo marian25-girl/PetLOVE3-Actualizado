@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PetLOVE</title>
+
+<style>
+    body {
+        margin: 0;
+        padding: 0;
+        font-family: Arial, sans-serif;
+        background: #ffffff;
+    }
+
+    header {
+        background: linear-gradient(to right, #6a32c9, #8d4cf5);
+        padding: 40px;
+        text-align: center;
+        color: white;
+    }
+
+    h1 {
+        margin: 0;
+        font-size: 42px;
+        font-weight: bold;
+    }
+
+    .slogan {
+        font-family: "Trebuchet MS", sans-serif;
+        font-size: 20px;
+        margin-top: 8px;
+        font-style: italic;
+        letter-spacing: 1px;
+        opacity: 0.9;
+    }
+
+    nav {
+        background: #6a32c9;
+        padding: 12px;
+        text-align: center;
+    }
+
+    nav a {
+        color: white;
+        text-decoration: none;
+        margin: 0 12px;
+        padding: 8px 18px;
+        border-radius: 6px;
+        transition: 0.3s ease;
+        font-weight: bold;
+    }
+
+    nav a:hover {
+        background: #8d4cf5;
+        transform: scale(1.05);
+    }
+
+    .container {
+        width: 85%;
+        margin: 40px auto;
+    }
+
+    .card {
+        background: white;
+        padding: 25px;
+        margin-bottom: 25px;
+        border-radius: 12px;
+        box-shadow: 0px 4px 12px rgba(0,0,0,0.15);
+    }
+
+    .card h2 {
+        color: #6a32c9;
+        margin-top: 0;
+    }
+
+    footer {
+        text-align: center;
+        padding: 18px;
+        background: #f0f0f0;
+        margin-top: 40px;
+        color: #444;
+    }
+
+    .logo {
+        width: 150px;
+        height: auto;
+        display: block;
+        margin: 20px auto;
+    }
+
+</style>
+
+<script>
+    document.addEventListener("DOMContentLoaded", () => {
+        const cards = document.querySelectorAll(".card");
+        cards.forEach((c,i)=>{
+            c.style.opacity = "0";
+            c.style.transform = "translateY(20px)";
+            setTimeout(()=>{
+                c.style.transition = "0.6s ease";
+                c.style.opacity = "1";
+                c.style.transform = "translateY(0)";
+            }, 200 * i);
+        });
+    });
+</script>
+
+</head>
+<body>
+
+<header>
+   <h1>Bienvenido a PetLOVE</h1>
+    <p class="slogan">Segundas oportunidades para nuestros mejores amigos 🐾</p>
+  <img src="img/logo.png" alt="Logo PetLOVE" class="logo">
+</header>
+
+<nav>
+    <a href="index.html">Inicio</a>
+    <a href="mascotas.html">Mascotas</a>
+    <a href="adoptar.html">Adoptar</a>
+    <a href="admin-login.html">Administrador</a>
+</nav>
+
+  
+
+<div class="container">
+
+    <div class="card">
+        <h2>Sobre Nosotros :3</h2>
+        <p>PetLOVE fue creado por un pequeño grupo de estudiantes que creemos que todos los animalitos merecen 
+        una nueva oportunidad para encontrar un hogar lleno de amor.</p>
+    </div>
+
+    <div class="card">
+        <h2>Misión</h2>
+        <p>Nuestra misión es encontrar hogares estables y llenos de esperanza para nuestras mascotas, 
+        dándoles una segunda oportunidad.</p>
+    </div>
+
+    <div class="card">
+        <h2>Visión</h2>
+        <p>Queremos un mundo donde más personas adopten y brinden un hogar digno y amoroso a los animales.</p>
+    </div>
+
+    <div class="card">
+        <h2>Valores</h2>
+        <p>Esperanza — Honestidad — Responsabilidad — Empatía — Solidaridad — Amor</p>
+    </div>
+
+</div>
+
+<style>
+.video-pequeno iframe {
+    width: 250px;
+    height: 150px;
+    border-radius: 10px;
+}
+</style>
+
+<div class="video-pequeno">
+    <iframe src="https://www.youtube.com/embed/pp-UYqOtxX4"
+        frameborder="0"
+        allowfullscreen></iframe>
+</div>
+
+<footer>
+    PetLOVE © 2025
+</footer>
+
+</body>
+</html>

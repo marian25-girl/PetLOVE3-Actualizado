@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Mascotas en Adopción</title>
+
+    <style>
+        body {
+            font-family: Arial;
+            background: #f5f0ff;
+            margin: 0;
+        }
+
+        header {
+            background: #6a32c9;
+            padding: 20px;
+            text-align: center;
+            color: white;
+            font-size: 26px;
+        }
+
+        h2 {
+            margin-left: 40px;
+            color: #6a32c9;
+            margin-top: 40px;
+        }
+
+        .contenedor {
+            width: 90%;
+            margin: auto;
+            background: white;
+            padding: 20px;
+            border-radius: 12px;
+            box-shadow: 0 0 10px #aaa;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+
+        .tarjeta {
+            width: 150px;
+            text-align: center;
+        }
+
+        .tarjeta img {
+            width: 100%;
+            height: 140px;
+            object-fit: cover;
+            border-radius: 8px;
+            border: 1px solid #ccc;
+        }
+
+        .tarjeta b {
+            display: block;
+            margin-top: 5px;
+            font-size: 16px;
+        }
+
+        .tarjeta a {
+            display: block;
+            margin-top: 5px;
+            font-size: 14px;
+            color: #6a32c9;
+            text-decoration: underline;
+        }
+
+        .adoptar {
+            background: #8c52ff;
+            color: white;
+            padding: 6px 0;
+            border-radius: 6px;
+            margin-top: 8px;
+            text-decoration: none;
+            display: block;
+        }
+
+        .adoptar:hover {
+            background: #7a42e6;
+        }
+
+        .volver {
+            display: block;
+            text-align: center;
+            margin: 40px auto;
+            background: #8c52ff;
+            color: white;
+            padding: 10px 20px;
+            width: 200px;
+            border-radius: 8px;
+            text-decoration: none;
+        }
+    </style>
+</head>
+
+<body>
+
+<header>Mascotas en Adopción</header>
+
+<h2>Perros</h2>
+<div class="contenedor" id="perros"></div>
+
+<h2>Gatos</h2>
+<div class="contenedor" id="gatos"></div>
+
+<h2>Otros</h2>
+<div class="contenedor" id="otros"></div>
+
+<a class="volver" href="index.html">Volver al Inicio</a>
+
+<script>
+const datos = {
+    perros: [
+        {nombre: "Rocky", img:"img/perro2.jpg"},
+        {nombre: "Max", img:"img/perro6.jpg"},
+        {nombre: "Toby", img:"img/perro7.jpg"},
+        {nombre: "Emilia", img:"img/perro4.jpg"},
+        {nombre: "Lolo", img:"img/perro5.jpeg"},
+        {nombre: "Bobby", img:"img/perro3.jpeg"},
+        {nombre: "Maya", img:"img/perro1.jpg"}
+    ],
+
+    gatos: [
+        {nombre: "Michi", img:"img/gato1.jpg"},
+        {nombre: "Pelusa", img:"img/gato2.png"},
+        {nombre: "Luna", img:"https://cdn2.thecatapi.com/images/MTY3ODIyMQ.jpg"},
+        {nombre: "Tom", img:"https://cdn2.thecatapi.com/images/8p7.jpg"},
+        {nombre: "Kira", img:"https://cdn2.thecatapi.com/images/bpc.jpg"},
+        {nombre: "Nala", img:"https://cdn2.thecatapi.com/images/3j4.jpg"}
+    ],
+
+    otros: [
+        {nombre: "Nieve", img:"img/conejo2.jpeg"},
+        {nombre: "Franklin", img:"img/conejo1.jpeg"},
+        {nombre: "Copo", img:"img/huron2.jpg"},
+        {nombre: "Stitch", img:"img/huron1.jpg"},
+    ]
+};
+
+function render(cat){
+    const cont = document.getElementById(cat);
+    cont.innerHTML = "";
+
+    datos[cat].forEach(m => {
+        cont.innerHTML += `
+        <div class="tarjeta">
+            <img src="${m.img}">
+            <b>${m.nombre}</b>
+            <a class="adoptar" href="adoptar.html?pet=${m.nombre}">Adoptar</a>
+        </div>`;
+    });
+}
+
+render("perros");
+render("gatos");
+render("otros");
+</script>
+
+<footer>
+    PetLOVE © 2025
+</footer>
+
+</body>
+</html>

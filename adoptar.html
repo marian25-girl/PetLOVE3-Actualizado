@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Formulario de Adopción</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f2f0ff;
+            margin: 0;
+            padding: 0;
+        }
+        header {
+            background: #6b35e2;
+            padding: 20px;
+            text-align: center;
+            color: white;
+            font-size: 26px;
+        }
+        .container {
+            width: 90%;
+            max-width: 600px;
+            background: white;
+            margin: 30px auto;
+            padding: 25px;
+            border-radius: 12px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+        }
+        label { font-weight: bold; }
+        input, textarea, select {
+            width: 100%;
+            padding: 10px;
+            margin-top: 6px;
+            margin-bottom: 16px;
+            border-radius: 6px;
+            border: 1px solid #aaa;
+        }
+        button {
+            background: #7a3be3;
+            border: none;
+            padding: 12px 18px;
+            color: white;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 16px;
+        }
+        button:hover {
+            background: #5927b8;
+        }
+        .volver {
+            display: inline-block;
+            margin-top: 20px;
+            text-decoration: none;
+            color: #6b35e2;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+
+<header>Formulario de Adopción</header>
+
+<div class="container">
+    <form onsubmit="guardarSolicitud(event)">
+
+    <label>Nombre completo:</label>
+    <input type="text" name="nombre" id="nombre" required>
+
+    <label>Correo:</label>
+    <input type="email" name="correo" id="correo" required>
+
+    <label>Teléfono:</label>
+    <input type="text" name="telefono" id="telefono" required>
+
+    <label>Edad</label>
+    <select name="mascota" id="mascota" required>
+        <option value="">Seleccione</option>
+        <option value="18-21">18-21</option>
+        <option value="22-25">22-25</option>
+        <option value="26-29">26-29</option>
+        <option value="30-33">30-33</option>
+        <option value="34-37">34-37</option>
+        <option value="38-Más">38-Más</option>
+    </select>
+
+    <label>Razón de adopción:</label>
+    <textarea name="razon" id="razon" rows="4" required></textarea>
+
+    <button type="submit">Enviar solicitud</button>
+
+</form>
+    <a class="volver" href="index.html">← Volver al inicio</a>
+</div>
+
+<script>
+function guardarSolicitud(event) {
+    event.preventDefault();
+
+    const nombre = document.getElementById("nombre").value;
+    const correo = document.getElementById("correo").value;
+    const telefono = document.getElementById("telefono").value;
+    const edad = document.getElementById("mascota").value;
+    const razon = document.getElementById("razon").value;
+
+    const solicitud = { nombre, correo, telefono, edad, razon };
+
+    let lista = JSON.parse(localStorage.getItem("solicitudes")) || [];
+    lista.push(solicitud);
+    localStorage.setItem("solicitudes", JSON.stringify(lista));
+
+    alert("Solicitud enviada correctamente");
+    document.querySelector("form").reset();
+}
+</script>
+
+</body>
+</html>
